@@ -29,7 +29,7 @@
 #endif
 #else
 #define QTH_DEMO_ALL_PROPERTIES 0x7fu
-#define QTH_DEMO_APP_VERSION "pico-sim-0.1.0"
+#define QTH_DEMO_APP_VERSION "sensor-sim-0.1.0"
 #endif
 #define QTH_DEMO_INTERVAL_MIN 5u
 #define QTH_DEMO_INTERVAL_MAX 3600u
@@ -160,7 +160,7 @@ static void qth_send_properties(const sensor_sample_t *sample, quint32_t interva
     quint16_t mask = request ? request->property_mask : QTH_DEMO_ALL_PROPERTIES;
     qbool sent;
 #ifndef QTH_DEMO_QUECAUDIO
-    /* The Pico demo echoes its full state after a settings write. */
+    /* Echo the full simulated sensor state after a settings write. */
     if (request && request->kind == QTH_MSG_SET) { mask = QTH_DEMO_ALL_PROPERTIES; }
 #endif
     if (mask == 0) { return; }
@@ -376,5 +376,5 @@ static void quecthing_demo_init(void)
 #ifdef QTH_DEMO_QUECAUDIO
 UNIRTOS_APP_EXPORT(511, "quecthing_quecaudio", quecthing_demo_init);
 #else
-UNIRTOS_APP_EXPORT(511, "quecthing_pico", quecthing_demo_init);
+UNIRTOS_APP_EXPORT(511, "quecthing_sim", quecthing_demo_init);
 #endif

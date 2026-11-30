@@ -35,7 +35,7 @@ unirtos-cli build
 ## 上板验证
 
 - 在云平台的「设备运维」中确认设备属于你的产品，并显示在线。订阅成功后，板端日志会出现 `cloud state=8`。
-- 按[模拟传感器物模型](model/pico_sim_sensor.tsl.template.json)配置属性。默认每 120 秒上报一次，可在「设备属性」查看采样序号和新的温湿度、光照读数。
+- 新建测试产品时，打开 [eg800z_sensor.json](model/eg800z_sensor.json)，将 `profile.productKey` 填为该产品的 Product Key，在云平台的「功能定义」中导入并发布。已有相同七项属性的产品可跳过导入。默认每 120 秒上报一次，可在「设备属性」查看采样序号和新的温湿度、光照读数。
 - GNSS 上报使用接收机的实际输出。日志显示 `NO_FIX` 表示接收机尚未定位。需要额外的 GNSS 物模型属性时，先匹配 [GNSS 属性模板](model/quecaudio_gnss.tsl.template.json)，再打开 `QTH_DEMO_GNSS_PROPERTIES`。
 
 ## 目录说明

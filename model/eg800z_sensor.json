@@ -20,7 +20,7 @@
       "id": 1,
       "sort": 1,
       "type": "PROPERTY",
-      "desc": "Pico 设备端软件生成；不读取物理传感器"
+      "desc": "EG800ZCN_LG 示例生成的模拟数据"
     },
     {
       "specs": {
@@ -36,7 +36,7 @@
       "id": 2,
       "sort": 2,
       "type": "PROPERTY",
-      "desc": "Pico 设备端软件生成；不读取物理传感器"
+      "desc": "EG800ZCN_LG 示例生成的模拟数据"
     },
     {
       "specs": {
@@ -52,7 +52,7 @@
       "id": 3,
       "sort": 3,
       "type": "PROPERTY",
-      "desc": "Pico 设备端软件生成；不读取物理传感器"
+      "desc": "EG800ZCN_LG 示例生成的模拟数据"
     },
     {
       "specs": {
@@ -128,7 +128,7 @@
       "id": 7,
       "sort": 7,
       "type": "PROPERTY",
-      "desc": "Pico 设备端软件生成；不读取物理传感器"
+      "desc": "EG800ZCN_LG 示例生成的模拟数据"
     }
   ],
   "events": []

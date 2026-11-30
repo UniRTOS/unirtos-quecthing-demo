@@ -35,7 +35,7 @@ Load `qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg` in QFl
 ## Verify on the board
 
 - In the QuecThing console, check that the device appears online under your product. The board logs `cloud state=8` after subscription succeeds.
-- Use [the sensor model](model/pico_sim_sensor.tsl.template.json) for the demo properties. By default the app reports every 120 seconds. Check the sample sequence and the new readings on the device properties page.
+- For a new test product, open [eg800z_sensor.json](model/eg800z_sensor.json), set `profile.productKey` to its Product Key, then import and publish the model in the product’s function definitions. Skip the import if the product already has the same seven properties. By default the app reports every 120 seconds. Check the sample sequence and the new readings on the device properties page.
 - GNSS uses actual receiver data. A report marked `NO_FIX` means the receiver has not acquired a position yet. For optional GNSS model properties, match [the GNSS model](model/quecaudio_gnss.tsl.template.json) and enable `QTH_DEMO_GNSS_PROPERTIES`.
 
 ## Repository layout

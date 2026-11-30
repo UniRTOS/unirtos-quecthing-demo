@@ -1,5 +1,5 @@
 /** @file quecthing_demo_config.h
- * @brief Pico / QuecAudio demo configuration.
+ * @brief EG800ZCN_LG demo configuration.
  * Set your product credentials in qth_product_config.h.
  */
 #ifndef __QUECTHING_DEMO_CONFIG_H__
