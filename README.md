@@ -4,6 +4,12 @@ English | [中文](README.zh.md)
 
 Connect an EG800ZCN_LG QuecDuino board to QuecThing and report simulated temperature, humidity and light alongside NMEA data from the onboard GNSS receiver. The application uses the separate [QuecThing component](https://github.com/UniRTOS/unirtos-quecthing).
 
+## Product configuration
+
+Open [qth_product_config.h](qth_product_config.h) in the demo root. Enter your QuecThing Product Key and Product Secret between the quotes for `QIOT_MQTT_PRODUCT_KEY` and `QIOT_MQTT_PRODUCT_SECRET`, save the file, and build. The China endpoint is preset.
+
+Git tracks this header. Keep the credential fields empty in commits. An existing `qth_product_config.local.h` takes precedence for the values it defines.
+
 ## Build on Windows
 
 Install Git, Python, the UniRTOS CLI and the EC718 toolchain. Use a data-enabled SIM for cloud access and connect a GNSS antenna for positioning.
@@ -17,17 +23,6 @@ cd unirtos-quecthing-demo
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\prepare.ps1
 unirtos-cli env-setup
 ```
-
-To connect to your product, copy the configuration template once and open your local copy.
-
-```powershell
-if (!(Test-Path .\qth_product_config.local.h)) {
-    Copy-Item .\qth_product_config.example.h .\qth_product_config.local.h
-}
-notepad .\qth_product_config.local.h
-```
-
-Set `QIOT_MQTT_PRODUCT_KEY` and `QIOT_MQTT_PRODUCT_SECRET` for your product. Git ignores this file. The China endpoint defaults to `mqtts://iot-south.quectelcn.com:8883`. If your product uses another endpoint, set `QIOT_MQTT_REGISTER_URL` in the same file.
 
 Build from the demo directory. Run this command again after changing your local configuration.
 

@@ -229,7 +229,7 @@ static qbool qth_start_cloud(const quecthing_demo_settings_t *settings)
         strstr(settings->product_key, "YOUR_") ||
         strstr(settings->product_secret, "YOUR_"))
     {
-        QLOGW("[qth-demo] Set the Product Key and Product Secret in qth_product_config.local.h to enable cloud reports");
+        QLOGW("[qth-demo] Set the Product Key and Product Secret in qth_product_config.h to enable cloud reports");
         return false;
     }
     if (!Ql_iotInit() || !Ql_iotConfigSetConnmode(QIOT_CONNMODE_IDLE))

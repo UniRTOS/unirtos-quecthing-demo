@@ -4,6 +4,12 @@
 
 本示例在 EG800ZCN_LG QuecDuino 开发板上接入移远物联网平台，周期上报模拟温度、湿度、光照以及板载 GNSS 接收机输出的 NMEA 数据。应用通过独立的 [QuecThing 组件](https://github.com/UniRTOS/unirtos-quecthing) 调用云端接口。
 
+## 产品配置
+
+打开 Demo 根目录的 [qth_product_config.h](qth_product_config.h)，在 `QIOT_MQTT_PRODUCT_KEY` 和 `QIOT_MQTT_PRODUCT_SECRET` 的双引号里填入云平台产品的 Product Key 和 Product Secret，保存后编译。中国区接入地址已预设。
+
+此文件受 Git 跟踪，提交代码时请保留空值。已有的 `qth_product_config.local.h` 配置仍会优先生效。
+
 ## 在 Windows 上编译
 
 准备 Git、Python、UniRTOS CLI 和 EC718 工具链。上板连云需要能上网的 SIM 卡，实测定位需要接好 GNSS 天线。
@@ -17,17 +23,6 @@ cd unirtos-quecthing-demo
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\prepare.ps1
 unirtos-cli env-setup
 ```
-
-首次连云时，复制配置模板并打开本地配置文件。已有的配置会保留。
-
-```powershell
-if (!(Test-Path .\qth_product_config.local.h)) {
-    Copy-Item .\qth_product_config.example.h .\qth_product_config.local.h
-}
-notepad .\qth_product_config.local.h
-```
-
-填写自己产品的 `QIOT_MQTT_PRODUCT_KEY` 和 `QIOT_MQTT_PRODUCT_SECRET`。Git 会忽略这份本地配置。中国区默认使用 `mqtts://iot-south.quectelcn.com:8883`。产品使用其他接入点时，可以在同一文件设置 `QIOT_MQTT_REGISTER_URL`。
 
 在 Demo 目录执行以下命令。以后修改业务代码或产品配置，重新执行这一条即可。
 

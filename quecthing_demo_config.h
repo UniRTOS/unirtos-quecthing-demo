@@ -1,22 +1,13 @@
 /** @file quecthing_demo_config.h
  * @brief Pico / QuecAudio demo configuration.
- * Put product credentials in the ignored qth_product_config.local.h.
+ * Set your product credentials in qth_product_config.h.
  */
 #ifndef __QUECTHING_DEMO_CONFIG_H__
 #define __QUECTHING_DEMO_CONFIG_H__
 #ifdef QTH_DEMO_HAS_PRODUCT_CONFIG
 #include "qth_product_config.local.h"
 #endif
-#ifndef QIOT_MQTT_PRODUCT_KEY
-#define QIOT_MQTT_PRODUCT_KEY ""
-#endif
-#ifndef QIOT_MQTT_PRODUCT_SECRET
-#define QIOT_MQTT_PRODUCT_SECRET ""
-#endif
-#define QTH_DEMO_DEFAULT_MQTT_URL "mqtts://iot-south.quectelcn.com:8883"
-#ifndef QIOT_MQTT_REGISTER_URL
-#define QIOT_MQTT_REGISTER_URL QTH_DEMO_DEFAULT_MQTT_URL
-#endif
+#include "qth_product_config.h"
 #ifndef QTH_DEMO_PDP_CID
 #define QTH_DEMO_PDP_CID 1
 #endif
