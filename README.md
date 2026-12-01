@@ -2,19 +2,15 @@
 
 English | [中文](README.zh.md)
 
-Connect an EG800ZCN_LG QuecDuino board to QuecThing and report simulated temperature, humidity and light alongside NMEA data from the onboard GNSS receiver. The application uses the separate [QuecThing component](https://github.com/UniRTOS/unirtos-quecthing).
-
-## Product configuration
-
-Open [qth_product_config.h](qth_product_config.h) in the demo root. Enter your QuecThing Product Key and Product Secret between the quotes for `QIOT_MQTT_PRODUCT_KEY` and `QIOT_MQTT_PRODUCT_SECRET`, save the file, and build. The China endpoint is preset.
-
-Git tracks this header. Keep the credential fields empty in commits. An existing `qth_product_config.local.h` takes precedence for the values it defines.
+Connect an EG800ZCN_LG QuecDuino board to QuecThing and report simulated temperature, humidity and light, plus onboard GNSS data.
 
 ## Build on Windows
 
-Install Git, Python, the UniRTOS CLI and the EC718 toolchain. Use a data-enabled SIM for cloud access and connect a GNSS antenna for positioning.
+Install Git, Python, UniRTOS CLI and the EC718 toolchain. Insert a data-enabled SIM and connect a GNSS antenna.
 
-Open PowerShell in a parent directory for both repositories. Clone them side by side and run the setup script once from the demo. It installs the project's SDK and registers the sibling component for the CLI.
+### 1. Download and prepare
+
+Run in PowerShell.
 
 ```powershell
 git clone https://github.com/UniRTOS/unirtos-quecthing.git
@@ -24,26 +20,34 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\prepare.ps1
 unirtos-cli env-setup
 ```
 
-Build from the demo directory. Run this command again after changing your local configuration.
+After updating either repository, run the preparation script and `unirtos-cli env-setup` again.
+
+### 2. Configure your product
+
+Open [qth_product_config.h](qth_product_config.h) in the demo root. Fill in `QIOT_MQTT_PRODUCT_KEY` and `QIOT_MQTT_PRODUCT_SECRET` with your product credentials. The China endpoint is preset.
+
+If `qth_product_config.local.h` already exists, edit its credentials instead. Keep product credentials out of Git commits.
+
+For a new test product, set `profile.productKey` in [model/eg800z_sensor.json](model/eg800z_sensor.json), then import and publish it in the product's function definitions.
+
+### 3. Build
+
+Run from the demo directory.
 
 ```powershell
 unirtos-cli build
 ```
 
-Load `qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg` in QFlash. Keep the accompanying download files in the same directory.
+Run this command again after editing application code or product credentials.
 
-## Verify on the board
+### 4. Flash and verify
 
-- In the QuecThing console, check that the device appears online under your product. The board logs `cloud state=8` after subscription succeeds.
-- For a new test product, open [eg800z_sensor.json](model/eg800z_sensor.json), set `profile.productKey` to its Product Key, then import and publish the model in the product’s function definitions. Skip the import if the product already has the same seven properties. By default the app reports every 120 seconds. Check the sample sequence and the new readings on the device properties page.
-- GNSS uses actual receiver data. A report marked `NO_FIX` means the receiver has not acquired a position yet. For optional GNSS model properties, match [the GNSS model](model/quecaudio_gnss.tsl.template.json) and enable `QTH_DEMO_GNSS_PROPERTIES`.
+In QFlash, select the following firmware and keep its accompanying download files in the same directory.
 
-## Repository layout
+```text
+qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg
+```
 
-| Path | Purpose |
-| --- | --- |
-| `env_config.json` | CLI build target and dependencies. |
-| `quecthing_demo.c`, `sensor_sim.c` | Cloud events, reporting and simulated sensor readings. |
-| `boards/quecaudio/` | GNSS startup, NMEA processing and the D2 cellular indicator. |
-| `model/` | Cloud property templates. |
-| `menuconfig/`, `cmake/`, `tools/` | SDK configuration, board build rules and project setup. |
+- Check that the device appears online in the QuecThing console.
+- Check for updated temperature, humidity, light and sample sequence in the device properties. The default report interval is 120 seconds.
+- Check GNSS data in the device data logs. `NO_FIX` indicates that the receiver has not acquired a position.

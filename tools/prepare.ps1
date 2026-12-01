@@ -1,13 +1,13 @@
 param(
-    [string]$SdkSource = 'https://github.com/ArnoldFeng767/unirtos.git'
+    [string]$SdkSource = 'https://github.com/UniRTOS/unirtos.git'
 )
 
 $ErrorActionPreference = 'Stop'
-$commit = '8480732bb23275a7b69ade7a701e95306462cfc3'
-$official = 'https://github.com/ArnoldFeng767/unirtos.git'
-$mapHash = 'aa9877488902cd03abf0f9d1b7d82fede3fc7f5923b9ba0bc972d86cdb52e8ed'
+$commit = 'c9dba483302072ce007c0ddddf98ff7a17ca91b9'
+$official = 'https://github.com/UniRTOS/unirtos.git'
+$mapHash = '96964fe7a05b3546486f1270f0dea1cf5fe0d1dbb7023d1bc6f8e6c2486e251e'
 $workspaceDir = (Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.FullName
-$root = Join-Path $workspaceDir '.unirtos-local\ec718-8480732'
+$root = Join-Path $workspaceDir '.unirtos-local\ec718-c9dba48'
 $sdkParent = Join-Path $root 'sdk'
 $sdk = Join-Path $sdkParent 'v1.0.15'
 $component = Join-Path $workspaceDir 'unirtos-quecthing'
@@ -69,7 +69,7 @@ if (Test-Path -LiteralPath $build -PathType Container) {
     }
     $sdkTop = (Invoke-CheckedGit -C $sdk rev-parse --show-toplevel)
     if (!(Test-Path -LiteralPath $map) -or (Get-Sha256 $map) -ne $mapHash -or
-        !(Test-Path -LiteralPath $pack) -or (Get-Sha256 $pack) -ne '9514d79c31d7022ff434eb79ab939eef00fc80f11ea5adef8cedab5b3b108055' -or
+        !(Test-Path -LiteralPath $pack) -or (Get-Sha256 $pack) -ne '1295ee44402ba5334eb3abe0b37e98ffbfdfe8f513c25207364f236d5715540f' -or
         !$cachedSource -or ([IO.Path]::GetFullPath($cachedSource) -ne [IO.Path]::GetFullPath($sdk) -and
         [IO.Path]::GetFullPath($cachedSource) -ne [IO.Path]::GetFullPath($sdkTop))) {
         $backups = Join-Path $workspaceDir '.unirtos-local\previous-builds'
