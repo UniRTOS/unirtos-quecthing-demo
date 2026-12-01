@@ -1,4 +1,4 @@
-/** @file quecthing_demo.c
+/** @file quecthing_app.c
  * @brief QuecThing demo: simulated sensors and optional real QuecAudio GNSS.
  * The worker owns all sample/settings state. QTH callbacks only copy bounded
  * commands into a queue; callback-owned TTLV pointers never escape the callback.
@@ -8,7 +8,7 @@
 #include <stdbool.h>
 #include "Ql_iotApi.h"
 #include "sensor_sim.h"
-#include "quecthing_demo_settings.h"
+#include "quecthing_settings.h"
 #include "qosa_sys.h"
 #include "qosa_rtc.h"
 #include "qosa_log.h"
@@ -21,7 +21,7 @@
 
 #define QOS_LOG_TAG LOG_TAG_DEMO
 #ifdef QTH_DEMO_QUECAUDIO
-#define QTH_DEMO_ALL_PROPERTIES (g_quecthing_demo_settings.gnss_properties ? 0xffffu : 0x7fu)
+#define QTH_DEMO_ALL_PROPERTIES (g_quecthing_settings.gnss_properties ? 0xffffu : 0x7fu)
 #if QTH_DEMO_GNSS_BACKUP_POWER
 #define QTH_DEMO_APP_VERSION "quecaudio-gnss-0.4.2-a04-bkup1"
 #else
@@ -126,7 +126,7 @@ static qbool qth_add_properties(void **head, quint16_t mask,
     if ((mask & (1u << 5)) && !Ql_iotTtlvIdAddBool(head, 6, enabled)) { return false; }
     if ((mask & (1u << 6)) && !Ql_iotTtlvIdAddBool(head, 7, true)) { return false; }
 #ifdef QTH_DEMO_QUECAUDIO
-    if (g_quecthing_demo_settings.gnss_properties && (mask & 0xff80u))
+    if (g_quecthing_settings.gnss_properties && (mask & 0xff80u))
     {
         gnss_fix_t fix;
         quecaudio_gnss_snapshot(now, &fix);
@@ -223,13 +223,13 @@ static void qth_send_location(quint32_t now)
 }
 #endif
 
-static qbool qth_start_cloud(const quecthing_demo_settings_t *settings)
+static qbool qth_start_cloud(const quecthing_settings_t *settings)
 {
     if (settings->product_key[0] == '\0' || settings->product_secret[0] == '\0' ||
         strstr(settings->product_key, "YOUR_") ||
         strstr(settings->product_secret, "YOUR_"))
     {
-        QLOGW("[qth-demo] Set the Product Key and Product Secret in qth_product_config.h to enable cloud reports");
+        QLOGW("[qth-demo] Set the Product Key and Product Secret in config/quecthing_config.h to enable cloud reports");
         return false;
     }
     if (!Ql_iotInit() || !Ql_iotConfigSetConnmode(QIOT_CONNMODE_IDLE))
@@ -252,7 +252,7 @@ static qbool qth_start_cloud(const quecthing_demo_settings_t *settings)
 
 static void qth_demo_worker(void *argument)
 {
-    const quecthing_demo_settings_t *settings = &g_quecthing_demo_settings;
+    const quecthing_settings_t *settings = &g_quecthing_settings;
     sensor_sim_t simulator;
     quint32_t interval_s = settings->report_interval_s;
     quint32_t next_report = 0;
@@ -343,9 +343,9 @@ static void qth_demo_worker(void *argument)
     }
 }
 
-static void quecthing_demo_init(void)
+static void quecthing_app_init(void)
 {
-    const quecthing_demo_settings_t *settings = &g_quecthing_demo_settings;
+    const quecthing_settings_t *settings = &g_quecthing_settings;
     if (g_demo_task != NULL) { return; }
     QLOGI("[boot] %s; report interval=%lus", QTH_DEMO_APP_VERSION,
              (unsigned long)settings->report_interval_s);
@@ -374,7 +374,7 @@ static void quecthing_demo_init(void)
 }
 
 #ifdef QTH_DEMO_QUECAUDIO
-UNIRTOS_APP_EXPORT(511, "quecthing_quecaudio", quecthing_demo_init);
+UNIRTOS_APP_EXPORT(511, "quecthing_quecaudio", quecthing_app_init);
 #else
-UNIRTOS_APP_EXPORT(511, "quecthing_sim", quecthing_demo_init);
+UNIRTOS_APP_EXPORT(511, "quecthing_sim", quecthing_app_init);
 #endif
