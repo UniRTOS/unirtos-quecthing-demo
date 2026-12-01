@@ -11,4 +11,6 @@ __pycache__/
 *.log
 *.a
 /qth_product_config.local.h
+/src/qth_product_config.local.h
+/config/quecthing_config.local.h
 /*.code-workspace
