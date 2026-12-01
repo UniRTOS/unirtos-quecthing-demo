@@ -1,0 +1,14 @@
+/build/
+/_build/
+/qos_build/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.elf
+*.map
+*.hbinpkg
+*.log
+*.a
+/qth_product_config.local.h
+/*.code-workspace
