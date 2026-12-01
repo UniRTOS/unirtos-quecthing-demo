@@ -1,5 +1,5 @@
 {
-  "unirtos_root": "../.unirtos-local/ec718-c9dba48",
+  "unirtos_root": "",
   "build": {
     "module": "EG800ZCN_LG",
     "version": "quecthing_quecaudio_gnss_demo",
@@ -7,8 +7,7 @@
     "jobs": 4
   },
   "sdk": {
-    "version": "1.0.15",
-    "manifest_repo_url": "../../quecthing-manifests"
+    "version": "1.0.7"
   },
   "libraries": {
     "list": [
@@ -16,7 +15,6 @@
         "name": "unirtos-quecthing",
         "version": "0.1.0"
       }
-    ],
-    "manifest_repo_url": "../../quecthing-manifests"
+    ]
   }
 }

@@ -6,21 +6,19 @@ Connect an EG800ZCN_LG QuecDuino board to QuecThing and report simulated tempera
 
 ## Build on Windows
 
-Install Git, Python, UniRTOS CLI and the EC718 toolchain. Insert a data-enabled SIM and connect a GNSS antenna.
+Install Git, Python, UniRTOS CLI and the EC718 toolchain. For board testing, insert a data-enabled SIM and connect the LTE and GNSS antennas.
 
-### 1. Download and prepare
+### 1. Get the demo and prepare the environment
 
-Run in PowerShell.
+Open PowerShell in the directory where you want to store the project and run:
 
 ```powershell
-git clone https://github.com/UniRTOS/unirtos-quecthing.git
-git clone https://github.com/UniRTOS/unirtos-quecthing-demo.git
-cd unirtos-quecthing-demo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\prepare.ps1
+unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
+cd unirtos-quecthing-demo-0.1.0
 unirtos-cli env-setup
 ```
 
-After updating either repository, run the preparation script and `unirtos-cli env-setup` again.
+The CLI downloads the SDK and QuecThing component according to `env_config.json` in the demo root. If you have already cloned this demo with Git, run `unirtos-cli env-setup` from the demo directory.
 
 ### 2. Configure your product
 
@@ -32,22 +30,22 @@ For a new test product, set `profile.productKey` in [model/eg800z_sensor.json](m
 
 ### 3. Build
 
-Run from the demo directory.
+Run from the demo directory:
 
 ```powershell
 unirtos-cli build
 ```
 
-Run this command again after editing application code or product credentials.
+Run this command again after editing application code or product credentials. If a project update changes the SDK or component version, run `unirtos-cli env-setup`, followed by `unirtos-cli clean` and `unirtos-cli build`.
 
 ### 4. Flash and verify
 
-In QFlash, select the following firmware and keep its accompanying download files in the same directory.
+Select the following firmware in QFlash. Its companion download files are in the same directory:
 
 ```text
 qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg
 ```
 
-- Check that the device appears online in the QuecThing console.
-- Check for updated temperature, humidity, light and sample sequence in the device properties. The default report interval is 120 seconds.
-- Check GNSS data in the device data logs. `NO_FIX` indicates that the receiver has not acquired a position.
+- Check that the device is online in the cloud platform.
+- Check the simulated readings and sample sequence in the device properties. The default reporting interval is 120 seconds.
+- Check GNSS reports in the device data log. `NO_FIX` means that the receiver has not obtained a position fix.

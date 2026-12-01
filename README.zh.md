@@ -6,21 +6,19 @@
 
 ## 在 Windows 上编译
 
-准备 Git、Python、UniRTOS CLI 和 EC718 工具链，插入能上网的 SIM 卡并连接 GNSS 天线。
+准备 Git、Python、UniRTOS CLI 和 EC718 工具链。上板时插入能上网的 SIM 卡并连接 LTE、GNSS 天线。
 
-### 1. 下载并准备工程
+### 1. 获取 Demo 并准备环境
 
-在 PowerShell 中执行。
+在存放工程的文件夹打开 PowerShell，执行：
 
 ```powershell
-git clone https://github.com/UniRTOS/unirtos-quecthing.git
-git clone https://github.com/UniRTOS/unirtos-quecthing-demo.git
-cd unirtos-quecthing-demo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\prepare.ps1
+unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
+cd unirtos-quecthing-demo-0.1.0
 unirtos-cli env-setup
 ```
 
-更新任一仓库后，重新运行准备脚本和 `unirtos-cli env-setup`。
+CLI 根据 Demo 根目录的 `env_config.json` 自动下载 SDK 和 QuecThing 组件。已经通过 Git 下载本工程的用户，在 Demo 目录执行 `unirtos-cli env-setup` 即可。
 
 ### 2. 配置产品
 
@@ -32,17 +30,17 @@ unirtos-cli env-setup
 
 ### 3. 编译
 
-在 Demo 目录执行。
+在 Demo 目录执行：
 
 ```powershell
 unirtos-cli build
 ```
 
-修改业务代码或产品信息后，重新执行此命令。
+修改业务代码或产品信息后，重新执行此命令。如果更新工程后修改了 SDK 或组件版本，先重新执行 `unirtos-cli env-setup`，再执行 `unirtos-cli clean` 和 `unirtos-cli build`。
 
 ### 4. 烧录与验证
 
-在 QFlash 中选择以下固件，配套下载文件保存在同一目录。
+在 QFlash 中选择以下固件，配套下载文件保存在同一目录：
 
 ```text
 qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg
