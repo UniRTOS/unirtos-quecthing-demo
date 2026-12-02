@@ -23,13 +23,13 @@
 #ifdef QTH_DEMO_QUECAUDIO
 #define QTH_DEMO_ALL_PROPERTIES (g_quecthing_settings.gnss_properties ? 0xffffu : 0x7fu)
 #if QTH_DEMO_GNSS_BACKUP_POWER
-#define QTH_DEMO_APP_VERSION "quecaudio-gnss-0.4.2-a04-bkup1"
+#define QTH_DEMO_APP_VERSION "quecaudio-gnss-1.0.0-a04-bkup1"
 #else
-#define QTH_DEMO_APP_VERSION "quecaudio-gnss-0.4.2-a04"
+#define QTH_DEMO_APP_VERSION "quecaudio-gnss-1.0.0-a04"
 #endif
 #else
 #define QTH_DEMO_ALL_PROPERTIES 0x7fu
-#define QTH_DEMO_APP_VERSION "sensor-sim-0.1.0"
+#define QTH_DEMO_APP_VERSION "sensor-sim-1.0.0"
 #endif
 #define QTH_DEMO_INTERVAL_MIN 5u
 #define QTH_DEMO_INTERVAL_MAX 3600u
