@@ -27,12 +27,12 @@ Follow the [UniRTOS Quick Start](https://www.quectel.com.cn/unirtos/docs?docs_pa
 Open PowerShell in the directory where you want to store the project and run:
 
 ```powershell
-unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
-cd unirtos-quecthing-demo-0.1.0
+unirtos-cli new -r unirtos-quecthing-demo -v 1.0.0
+cd unirtos-quecthing-demo-1.0.0
 unirtos-cli env-setup
 ```
 
-`new -r` downloads the example, and `-v 0.1.0` selects its version. `env-setup` downloads the SDK and QuecThing component declared in [env_config.json](env_config.json). If you have already cloned this project with Git, run `unirtos-cli env-setup` from the demo directory.
+`new -r` downloads the example, and `-v 1.0.0` selects its version. `env-setup` downloads the SDK and QuecThing component declared in [env_config.json](env_config.json). If you have already cloned this project with Git, run `unirtos-cli env-setup` from the demo directory.
 
 Dependencies are stored under `C:\Users\<username>\.unirtos` by default. After initialization, open the generated `.code-workspace` file in the demo directory to browse the application, SDK and component sources in VS Code.
 
@@ -80,7 +80,7 @@ For board logs, load `DBG/comdb.txt` from the same firmware directory in EPAT an
 ## Project layout
 
 ```text
-unirtos-quecthing-demo-0.1.0/
+unirtos-quecthing-demo-1.0.0/
 ├─ config/
 │  ├─ quecthing_config.h             # Product credentials and runtime configuration
 │  ├─ eg800z_sensor.json             # Default seven-property cloud model
@@ -99,7 +99,7 @@ unirtos-quecthing-demo-0.1.0/
 └─ LICENSE.txt
 ```
 
-The CLI downloads the QuecThing component to `C:\Users\<username>\.unirtos\libraries\unirtos-quecthing\v0.1.0`. Its API declarations are in `include/Ql_iotApi.h`.
+The CLI downloads the QuecThing component to `C:\Users\<username>\.unirtos\libraries\unirtos-quecthing\v1.0.0`. Its API declarations are in `include/Ql_iotApi.h`.
 
 ## License
 

@@ -27,12 +27,12 @@
 在存放工程的文件夹打开 PowerShell，执行：
 
 ```powershell
-unirtos-cli new -r unirtos-quecthing-demo -v 0.1.0
-cd unirtos-quecthing-demo-0.1.0
+unirtos-cli new -r unirtos-quecthing-demo -v 1.0.0
+cd unirtos-quecthing-demo-1.0.0
 unirtos-cli env-setup
 ```
 
-`new -r` 下载示例，`-v 0.1.0` 指定示例版本；`env-setup` 根据 [env_config.json](env_config.json) 自动下载 SDK 和 QuecThing 组件。已通过 Git 下载本工程的用户，直接在 Demo 目录执行 `unirtos-cli env-setup`。
+`new -r` 下载示例，`-v 1.0.0` 指定示例版本；`env-setup` 根据 [env_config.json](env_config.json) 自动下载 SDK 和 QuecThing 组件。已通过 Git 下载本工程的用户，直接在 Demo 目录执行 `unirtos-cli env-setup`。
 
 依赖默认保存在 `C:\Users\<用户名>\.unirtos`。环境初始化后，可打开 Demo 目录生成的 `.code-workspace` 文件，在 VS Code 中查看应用、SDK 和组件源码。
 
@@ -80,7 +80,7 @@ qos_build/release/quecthing_quecaudio_gnss_demo/at_command.hbinpkg
 ## 工程目录
 
 ```text
-unirtos-quecthing-demo-0.1.0/
+unirtos-quecthing-demo-1.0.0/
 ├─ config/
 │  ├─ quecthing_config.h             # 产品信息与运行参数，主要配置入口
 │  ├─ eg800z_sensor.json             # 默认七项属性的云端物模型
@@ -99,7 +99,7 @@ unirtos-quecthing-demo-0.1.0/
 └─ LICENSE.txt
 ```
 
-QuecThing 组件由 CLI 下载到 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v0.1.0`，API 声明位于其 `include/Ql_iotApi.h`。
+QuecThing 组件由 CLI 下载到 `C:\Users\<用户名>\.unirtos\libraries\unirtos-quecthing\v1.0.0`，API 声明位于其 `include/Ql_iotApi.h`。
 
 ## 许可证
 
