@@ -1,4 +1,4 @@
-/** @file net_led.c @brief Cellular network indicator D2 on the EG800Z QuecDuino EVB V1.0. */
+/** @file net_led.c @brief Cellular network indicator D2 on the EG800Z QuecZ EVB V1.0. */
 #include "net_led.h"
 #include "qosa_gpio.h"
 #include "qosa_network.h"

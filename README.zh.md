@@ -4,9 +4,9 @@
 
 ## 项目介绍
 
-本示例基于 EG800ZCN_LG QuecDuino 开发板，通过 4G 接入移远物联网平台，演示属性上报、云端控制和 GNSS 定位上报。
+本示例基于 EG800ZCN_LG QuecZ 开发板，通过 4G 接入移远物联网平台，演示属性上报、云端控制和 GNSS 定位上报。
 
-![EG800ZCN_LG QuecDuino 开发板及天线连接](media/hardware.jpg)
+![EG800ZCN_LG QuecZ 开发板及天线连接](media/hardware.jpg)
 
 - **属性上报**：每 120 秒上报一次模拟温度、湿度、光照和采样序号。
 - **云端控制**：在平台调整上报间隔，或开启、关闭周期上报。
@@ -16,7 +16,7 @@
 
 ## 开发准备
 
-准备 EG800ZCN_LG QuecDuino 开发板、可正常上网的 SIM 卡、LTE 和 GNSS 天线，以及 Windows 电脑和 USB Type-C 线。
+准备 EG800ZCN_LG QuecZ 开发板、可正常上网的 SIM 卡、LTE 和 GNSS 天线，以及 Windows 电脑和 USB Type-C 线。
 
 断电插卡，按开发板丝印接好 LTE、GNSS 天线。USB 用于供电、烧录和本地调试，设备通过 SIM 卡的 4G 网络连接云端。验证定位时，将 GNSS 天线放到室外或靠窗、天空开阔的位置。
 

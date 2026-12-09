@@ -4,9 +4,9 @@ English | [中文](README.zh.md)
 
 ## Introduction
 
-This example connects an EG800ZCN_LG QuecDuino board to the Quectel IoT platform over 4G. It demonstrates property reports, cloud control and GNSS location reports.
+This example connects an EG800ZCN_LG QuecZ board to the Quectel IoT platform over 4G. It demonstrates property reports, cloud control and GNSS location reports.
 
-![EG800ZCN_LG QuecDuino board and antenna connections](media/hardware.jpg)
+![EG800ZCN_LG QuecZ board and antenna connections](media/hardware.jpg)
 
 - **Property reports:** Send simulated temperature, humidity, illuminance and a sample sequence every 120 seconds.
 - **Cloud control:** Change the reporting interval or enable and disable periodic reports from the platform.
@@ -16,7 +16,7 @@ Temperature, humidity and illuminance are simulated in software; external sensor
 
 ## Preparation
 
-Prepare an EG800ZCN_LG QuecDuino board, a data-enabled SIM, LTE and GNSS antennas, a Windows PC and a USB Type-C cable.
+Prepare an EG800ZCN_LG QuecZ board, a data-enabled SIM, LTE and GNSS antennas, a Windows PC and a USB Type-C cable.
 
 Insert the SIM with the power off and connect the antennas according to the board labels. USB supplies power and supports flashing and local debugging; cloud traffic uses the SIM's 4G connection. Place the GNSS antenna outdoors or near a window with a clear view of the sky for positioning tests.
 
